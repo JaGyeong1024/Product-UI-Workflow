@@ -33,7 +33,7 @@ Each empty state gets a title, one line of explanation, and at most one primary 
 
 ## Choosing the loading indicator by wait time
 
-Based on Nielsen's response-time limits (0.1 s feels instant, 1 s keeps the flow of thought, 10 s is the limit of attention) and NN/g guidance on skeleton screens:
+Based on the response-time limits in COG-12 and on NN/g guidance on skeleton screens:
 
 - Under about 1 s: no indicator; a flash of a spinner or skeleton looks like flicker.
 - About 1–10 s, whole page or view: skeleton shaped like the real content (a skeleton of only header and footer tells the user nothing).
@@ -44,7 +44,7 @@ Based on Nielsen's response-time limits (0.1 s feels instant, 1 s keeps the flow
 
 ## Interactive element states
 
-Every button and control defines: default, hover, focus (visible, keyboard), pressed, disabled (with the reason available), loading. Where relevant also: selected, success, error. Generated UIs often leave out focus, loading and error, which makes buttons feel unresponsive. Keep the element's width stable when its label changes with state.
+Every button and control defines: default, hover, focus (visible, keyboard), pressed, disabled (with the reason available), loading. Where relevant also: selected, success, error. Generated UIs often leave out focus, loading and error, which makes buttons feel unresponsive. Keep the element's width stable when its label changes with state ("Save" → "Saving…" → "Saved").
 
 ## Success
 
@@ -66,7 +66,7 @@ When a screen shows AI output, also define (patterns in `agentic-interfaces.md`)
 Keep every message in the catalog in `05-states-messages.md` with an ID (`MSG-xxx`), so copy stays consistent and agents can reference it.
 
 Before writing copy, fix the voice and the terms in `DESIGN.md` (Voice and terms):
-- one sentence style throughout (in Korean, choose one ending style such as 해요체 or 합니다체 and do not mix them on a screen)
+- one sentence style throughout: the same level of formality and the same form of address on every screen, in every language the product supports
 - a term list: one name per concept, used on every screen and in every message
 - tone adjusted to the situation: no jokes in errors, failed payments or data loss
 

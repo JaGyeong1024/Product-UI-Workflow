@@ -2,7 +2,7 @@
 
 How to keep UI consistent when several people and agents build it, and how to check the result against the design with numbers instead of impressions.
 
-Contents: tokens · DESIGN.md as the shared rules file · components: use real ones · design QA checklist · reporting UI issues
+Contents: tokens · DESIGN.md as the shared rules file · where DESIGN.md comes from · components: use real ones · design QA checklist · reporting UI issues
 
 ## Tokens
 
@@ -22,9 +22,19 @@ Agents from different vendors can all read plain files in the repository, but no
 
 - Google Stitch introduced a `DESIGN.md` format: machine-readable tokens in YAML front matter, followed by human-readable sections in this order: Overview, Colors, Typography, Layout, Elevation & Depth, Shapes, Components, Do's and Don'ts. The format is labeled alpha; check the current specification before relying on details.
 - This skill uses that structure and adds work-screen sections (Density, Data formatting, States, Keyboard, Voice and terms). Unknown sections are kept by tools that read the format. Template: `templates/DESIGN.md`.
-- If the project already has a `DESIGN.md`, a token file or a design system, extend it rather than creating a parallel one, and record the decision in `decisions.md`.
-- Point to it from the agent instruction files the project uses (`AGENTS.md`, `CLAUDE.md`, `GEMINI.md`). Propose that addition to the user first, since those files steer every agent in the repository.
+- Agents find it through the pointer in the project's agent instruction files that SKILL.md describes under "Record".
+- A second theme is a second color map under its own key in the front matter (for example `colors-dark`) with the same token names. Check it with `scripts/contrast.py --design DESIGN.md --colors colors-dark`.
 - When building, use only values that exist in `DESIGN.md`. If a needed value is missing, report it as a finding instead of inventing one.
+
+## Where DESIGN.md comes from
+
+Take the first case that is true, and record which one in `decisions.md`.
+
+1. **The project has a `DESIGN.md`, a token file, a theme object or a design system.** Use it. Write `DESIGN.md` so that it points to those values or repeats them, and add only the sections that are missing. Do not create a second set of tokens beside it.
+2. **The project has a UI and no tokens.** Run `scripts/raw_values.py <source dir>` to list the colors, sizes and spacing in use by frequency. Propose a token set that keeps the frequent values and folds near-duplicates into them (two grays one step apart, 14 and 15 px spacing), and list what would change on screen. The developer confirms before code is changed.
+3. **There is nothing yet.** Start from the token set in `templates/DESIGN.md`. It is a neutral set for a dense desktop tool that passes the contrast check. Change the accent, the typeface and the density to fit the brief, run `scripts/contrast.py --design DESIGN.md` after every color change, and record the choices under "Do's and Don'ts".
+
+In every case the values have to satisfy the checks in `visual.md`.
 
 ## Components: use real ones
 
@@ -32,11 +42,11 @@ Agents from different vendors can all read plain files in the repository, but no
 - For complex controls (dialog, menu, combobox, date picker, tabs, data grid), use an accessible primitive (for example Radix, React Aria, or the platform's native control) and style it with tokens. Never replace a button or dialog with a clickable `div`.
 - Do not mix component libraries on one screen; focus rings, radii and spacing drift apart.
 - When copying component source into the project (shadcn/ui style), record where it came from and what was changed, because updates no longer arrive automatically.
-- Every interactive component defines its states: default, hover, focus, pressed, disabled, loading, and where relevant selected, success and error. Labels that change with state ("Save" → "Saving…" → "Saved") must not change the component's width.
+- Every interactive component defines the states listed under "Interactive element states" in `states.md`.
 
 ## Design QA checklist
 
-Run after implementation, against the design (screen spec, `DESIGN.md`, or design file). Compare values, not impressions.
+Run after implementation, against the design (screen spec, `DESIGN.md`, or design file). Compare values, not impressions. Take the screenshots as `visual.md` describes, and let `scripts/raw_values.py <source dir> --design DESIGN.md` find the values that are not tokens.
 
 1. Overlay: screenshot at the same resolution as the design and compare positions.
 2. Typography: the intended font actually loads (not a silent fallback); sizes and weights match the scale.

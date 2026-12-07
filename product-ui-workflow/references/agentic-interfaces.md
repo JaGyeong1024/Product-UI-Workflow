@@ -4,7 +4,7 @@ Patterns for screens where AI does work inside the product: chat assistants, age
 
 The guiding idea: the user stays in control and can always see what the AI is doing, what it is based on, what it costs, and how to stop, correct or undo it.
 
-Contents: the building blocks · progress and activity · approval and control · trust and provenance · limits and cost · several agents · generated UI · common mistakes
+Contents: the building blocks · progress and activity · approval and control · trust and provenance · limits and cost · several agents · generated UI · common mistakes · a checklist for every AI function · implementation options
 
 ## The building blocks
 
@@ -71,6 +71,15 @@ When the product itself generates interface on the fly (cards, forms or whole vi
 - Tool activity is hidden entirely, so nobody can check what was done.
 - AI output styled exactly like verified data.
 - Feedback prompts that interrupt the task.
+
+## A checklist for every AI function
+
+Go through these eighteen guidelines (Amershi et al., "Guidelines for Human-AI Interaction", CHI 2019) for each AI function, in the Plan and Design stages, and record the ones the design does not meet as findings.
+
+- At the start: G1 make clear what the system can do; G2 make clear how well it can do it.
+- During use: G3 time services based on context; G4 show contextually relevant information; G5 match relevant social norms; G6 mitigate social biases.
+- When wrong: G7 support efficient invocation; G8 support efficient dismissal; G9 support efficient correction; G10 scope services when in doubt; G11 make clear why the system did what it did.
+- Over time: G12 remember recent interactions; G13 learn from user behavior; G14 update and adapt cautiously; G15 encourage granular feedback; G16 convey the consequences of user actions; G17 provide global controls; G18 notify users about changes.
 
 ## Implementation options (examples, not requirements)
 

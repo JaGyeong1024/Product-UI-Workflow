@@ -4,8 +4,8 @@ Layout, navigation and permissions. Use in the Design stage (flows, information 
 
 ## Density and layout
 
-- Choose density from the task, not from taste. Scanning and comparing many records calls for compact rows; occasional data entry by new users can be more spacious. If both kinds of users exist, offer a density setting.
-- Use one spacing scale (multiples of 4 or 8 px) and keep spacing tight inside a group and wider between groups, so grouping is visible without borders everywhere.
+- Choose density from the task, not from taste, as VIS-06 describes.
+- Keep spacing tight inside a group and wider between groups, so that grouping is visible without borders everywhere (VIS-04).
 - Design for the screen the work happens on. Internal tools are often used on wide desktop monitors; use the width for columns and side panels instead of a narrow centered column. Still define what happens on smaller screens.
 - Keep the information needed for the current decision above the fold. Keep headers and key columns sticky on long pages.
 - No hero sections, oversized cards or decorative imagery on work screens. They push work content below the fold.

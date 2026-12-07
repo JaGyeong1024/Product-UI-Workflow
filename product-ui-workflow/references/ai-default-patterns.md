@@ -61,6 +61,8 @@ These are not faults. Check that the project decided them.
 
 ## Writing the finding
 
-Name the pattern, the location, the functional reason, and the change:
+Write it in the findings format of the review template. For example:
 
-`F-… · SCR-004 ① KPI row · bare big-number tiles: "Open tickets 128" has no target or trend, so the operator cannot judge it (COG-07) · add 7-day trend and the SLA threshold, or remove the tile`
+- Where: SCR-004 ① KPI row
+- Problem: bare big-number tiles. "Open tickets 128" has no target and no trend, so the operator cannot judge it (COG-07).
+- Improvement: add the 7-day trend and the SLA threshold, or remove the tile.

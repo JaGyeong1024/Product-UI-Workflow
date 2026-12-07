@@ -43,7 +43,7 @@ Tables, filters, forms, dashboards, real-data scale and efficiency for frequent 
 
 Design and test with these cases, not only the happy sample:
 - 0 items, 1 item, a typical amount, the realistic maximum (often thousands)
-- the longest realistic text in each field, in every language the product supports (Korean and other CJK text renders wider per character than Latin text; for Korean headings and body text, break lines at word boundaries, e.g. `word-break: keep-all` on the web, but not in narrow cells where one word may not fit)
+- the longest realistic text in each field, in every language the product supports; text length and line-breaking rules differ between scripts, so check each language's rules (for example, CJK characters are wider than Latin ones, and some languages break lines only at word boundaries)
 - numbers, currency, dates and units formatted through the platform's locale APIs (for example `Intl.NumberFormat`, `Intl.DateTimeFormat`), never by string concatenation
 - missing and null values, zero, negative numbers, very large numbers
 - dates across time zones and date boundaries
@@ -55,5 +55,6 @@ Design and test with these cases, not only the happy sample:
 - Keyboard shortcuts for frequent actions; a command palette for large apps; full keyboard support in tables and forms.
 - Remember last-used settings, filters and choices.
 - Avoid modal interruptions in frequent flows. Use inline editing or side panels instead of page jumps when context must stay visible.
-- No animation on actions done many times a day; keep any motion under about 300 ms.
-- Estimate task time for the frequent tasks with KLM (see `hci-principles.md`) to compare alternatives.
+- No animation on actions done many times a day (VIS-09).
+- Compare alternatives for the frequent tasks with a KLM estimate (see `evaluation.md`).
+- Place the controls of frequent actions close to where the pointer already is; see "Pointing and choosing" in `evaluation.md`.

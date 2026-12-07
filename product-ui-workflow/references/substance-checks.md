@@ -6,7 +6,7 @@ AI-generated work can look finished without doing its job. These checks are item
 - "Workslop": AI-generated work that looks like good work but lacks the substance to advance the task, moving the effort to whoever receives it (BetterUp Labs and Stanford Social Media Lab, Harvard Business Review, 2025).
 - Judging "slop" is partly subjective, and automatic metrics and LLM judges do not yet identify it reliably (Shaib et al., "Measuring AI 'Slop' in Text", arXiv:2509.19163). Models also rate their own output more favorably than others' (Panickssery et al., 2024).
 
-The checks apply to everything this workflow produces: documents, designs, code, copy, and the reviews themselves. Every stage rubric has a "Substance and integrity" item scored from them. The integrity blockers (IB-1 to IB-5), which fail a gate regardless of score, are in SKILL.md.
+The checks apply to everything this workflow produces: documents, designs, code, copy, and the reviews themselves. Every stage rubric has a "Substance and integrity" item scored from them. The integrity blockers (IB-1 to IB-5), which fail a gate whatever the score, are in SKILL.md.
 
 ## Checks
 
@@ -37,7 +37,7 @@ The next agent or person can act without asking a question:
 - visual differences are given as design value ↔ actual value
 
 ### SUB-06 Generic visual defaults
-Checked against `ai-default-patterns.md`. The test is whether an element carries information or supports the task and was chosen, not whether it "looks AI-made". Tier 1 patterns (they hinder work or mislead) are findings. Tier 2 patterns (taste) pass when `DESIGN.md` or `decisions.md` records them as a choice. List only what is present, with location and the functional reason; do not rewrite the whole design to remove patterns that are not there.
+Checked against `ai-default-patterns.md`, which gives the test, the two tiers and the patterns. A Tier 1 pattern on the screen is a finding. A Tier 2 pattern is a finding only when no choice is recorded for it.
 
 ### SUB-07 Generic language
 In UI copy and documents:
@@ -53,11 +53,10 @@ Generative tools pull outputs toward similar solutions, and people shown AI outp
 Routine screens that follow an already-decided pattern do not need this.
 
 ### SUB-09 Grounded principle citations
-When a principle, guideline or cognitive check is cited as a reason, the citation names what on the screen is different because of it. A principle name attached to a decision that would have been the same anyway is decoration and is removed. Numbers from research are used only within the conditions stated for them (see the "Do not" lines in the `cog-*.md` files).
+When a principle, guideline or cognitive check is cited as a reason, the citation names what on the screen is different because of it. A principle name attached to a decision that would have been the same anyway is decoration and is removed. Numbers from research are used only within the conditions stated for them (see the "Do not" lines in `cognition.md` and `visual.md`).
 
 ## Scoring the item
 
-- Start from the SUB-01 ratio. Below 0.8, the item cannot score more than half. The 0.8 threshold is this skill's tentative default, not a value from the cited research; the cited benchmark scores rationales as fully, partially or not implemented, while this check counts a claim as verified or not.
-- Each failed check among SUB-02 to SUB-09 lowers the score; several instances of the same failure count once, with examples.
-- Full points require every applicable check passed with evidence listed.
+- Start from the SUB-01 ratio. Below 0.8, the item cannot score more than half. The 0.8 threshold is this skill's default, not a value from the cited research; the cited benchmark scores rationales as fully, partially or not implemented, while this check counts a claim as verified or not.
+- The item's score otherwise follows the rule in SKILL.md under "Scores and gates". Several instances of the same failure count once, with examples.
 - The item applies to the reviewer too: a review that makes claims without evidence fails SUB-01.

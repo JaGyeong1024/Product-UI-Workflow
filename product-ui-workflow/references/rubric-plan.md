@@ -4,7 +4,7 @@ The Plan stage decides whose problem is being solved, which features and which A
 
 Artifacts checked: `docs/ux/01-brief.md`, `docs/ux/02-requirements.md`.
 
-Before scoring: check the integrity blockers in SKILL.md. A blocker fails the gate whatever the total. `COG-nn` checks are in the `cog-*.md` file whose range contains the number.
+Results, evidence, scores and integrity blockers are defined in SKILL.md under "Acceptance".
 
 ## 1. Problem definition and evidence (25)
 
@@ -14,7 +14,7 @@ Check:
 - The current way of handling it is described step by step, along with its limits.
 - Each of the above has evidence: observation, interview, data, logs, comparison with existing tools. The source is named, and anything assumed is labeled as an assumption with how it will be checked (SUB-04).
 
-An agent cannot interview users. When the user has not supplied evidence, ask for it before writing the brief: who does the task, how often, how it is done today and with which tools, what goes wrong and what that costs, which data, logs or records exist. Anything still missing is written as an assumption with how it will be checked.
+You cannot interview users. When the developer has not supplied evidence, ask for it before writing the brief: who does the task, how often, how it is done today and with which tools, what goes wrong and what that costs, which data, logs or records exist. Anything still missing is written as an assumption with how it will be checked.
 
 Deductions:
 - Target is "all users" or "anyone who…".
@@ -58,6 +58,7 @@ Deductions:
 Check:
 - What is in scope now and what is explicitly out of scope.
 - Tools, stack (or the tentative stack choice and its reasons), data sources and how data will be obtained.
+- Non-functional requirements that can be checked: response time for the frequent actions at real data scale, the screen sizes supported, the accessibility level.
 - A schedule that fits the scope.
 - Risks that could affect the schedule, with a response for each.
 
@@ -68,9 +69,9 @@ Deductions:
 ## 5. Success metrics and verification plan (15)
 
 Check:
-- Metrics that show the improvement: task time, number of steps, error rate, success rate, satisfaction score. Where relevant, cognitive measures from `hci-principles.md` (Measurement) (items carried in memory, resumption time, share of actionable alerts, response time at real scale, wrong AI results accepted).
+- Metrics that show the improvement: task time, number of steps, error rate, success rate, satisfaction score. Where relevant, the measures tied to the cognitive checks in `evaluation.md` (memory load, resumption, alert quality, response time at real scale, reliance on AI).
 - For each metric: a baseline (or how the baseline will be measured), a target, and a measurement method.
-- Which of these can be measured by an agent (estimates, heuristic review, measurements in the running app) and which need real users.
+- Which of these you can measure yourself (estimates, reviews without users, measurements in the running app) and which need real users.
 
 Deductions:
 - Only unmeasurable effects such as "more convenient" or "better experience".

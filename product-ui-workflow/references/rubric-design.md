@@ -4,7 +4,7 @@ The Design stage turns the planned problem into flows and screens. The compariso
 
 Artifacts checked: `docs/ux/03-ia-flows.md`, `docs/ux/04-screens/`, `docs/ux/05-states-messages.md`, `DESIGN.md` at the repository root. Compare against `01-brief.md` and `02-requirements.md`.
 
-Before scoring: check the integrity blockers in SKILL.md. A blocker fails the gate whatever the total. `COG-nn` checks are in the `cog-*.md` file whose range contains the number; run each one whose "Applies when" condition is true and list the result in the review.
+Results, evidence, scores and integrity blockers are defined in SKILL.md under "Acceptance". List in the review the result of every `COG-nn` and `VIS-nn` check the items below name. At this stage a `VIS` check is run on `DESIGN.md` and the screen specs, as `visual.md` says under "When each check is run".
 
 ## 1. Fit with the plan (15)
 
@@ -24,7 +24,7 @@ Check:
 - Information is placed where the user looks for it, in order of importance for the task; related things are grouped and unrelated things are separated (COG-01).
 - What the user compares or combines is visible together (COG-02), and nothing has to be remembered from one screen to the next (COG-06).
 - Back, cancel and edit are possible at each step; work in progress is not lost, and the user can leave and resume where they were (COG-08).
-- The core flow was walked through before building: a cognitive walkthrough of the specs at minimum (see `hci-principles.md`), and a paper or clickable prototype test with users when users are available. Problems found are recorded as findings.
+- The core flow was walked through before building: a cognitive walkthrough of the specs at minimum (see `evaluation.md`), and a paper or clickable prototype test with users when users are available. Problems found are recorded as findings.
 
 Deductions:
 - The user has to visit several screens to see information needed together.
@@ -36,7 +36,7 @@ See `work-screens-structure.md`.
 ## 3. Work efficiency and data presentation (20)
 
 Check:
-- Frequent tasks take few clicks and little movement: bulk actions, keyboard shortcuts, recent items, remembered defaults. The faster method is shown where the slower one is used (COG-09).
+- Frequent tasks take few clicks and little movement: bulk actions, keyboard shortcuts, recent items, remembered defaults. The faster method is shown where the slower one is used (COG-09). Alternatives for the frequent task were compared with a KLM estimate (`evaluation.md`).
 - Density fits the task: information that must be compared or scanned is visible together without scrolling.
 - Large data sets are manageable: sorting, filtering, search, pagination or virtualization, column selection.
 - Numbers and data are presented correctly: units, decimal places, alignment, sort direction. Quantities that need accurate comparison are encoded by position or length (COG-05).
@@ -52,24 +52,26 @@ Deductions:
 
 See `work-screens-data.md`.
 
-## 4. UI consistency and legibility (15)
+## 4. Visual rules and consistency (15)
 
 Check:
-- Clear visual hierarchy: the most important information and the primary action are seen first.
-- Rules exist for type sizes, contrast, color roles, buttons and spacing as tokens in `DESIGN.md`, and every screen follows them.
+- `DESIGN.md` exists, was obtained as `design-system.md` describes, and defines the type scale, the color roles, the spacing scale, the depth strategy and the density (VIS-01, VIS-03, VIS-04, VIS-06, VIS-07; VIS-10 when there is more than one theme).
+- `scripts/contrast.py --design DESIGN.md` reports no failing pair (VIS-03).
+- Each screen spec says what is seen first, which action is primary and how exceptions stand out (VIS-02), and how many rows or items are visible at the target screen size (VIS-06).
 - Components are named by their standard names and chosen by behavior (see "Choosing between similar components").
-- Voice and terms are fixed (one sentence style, one name per concept) and used consistently.
-- No Tier 1 pattern from `ai-default-patterns.md` remains, and Tier 2 items (typeface, library defaults, theme, accent) are recorded as choices (SUB-06); copy is free of generic language (SUB-07).
-- Basic accessibility: sufficient contrast, adequate target size, color is never the only signal.
+- Voice and terms are fixed (one sentence style, one name per concept) and used on every screen.
+- No Tier 1 pattern from `ai-default-patterns.md` remains, and the Tier 2 items (typeface, library defaults, theme, accent) are recorded as choices (SUB-06); copy is free of generic language (SUB-07).
+- Basic accessibility is designed in: adequate target size, and color is never the only signal.
 
 Deductions:
 - Button shape or color varies between screens.
 - Primary and secondary actions look the same.
 - The same concept has different names on different screens.
-- Gradients, heavy shadows or rainbow category colors on working views.
+- Gradients, heavy shadows or a color per category on working views.
 - Everything is boxed or emphasized, so nothing stands out.
+- Colors chosen with no contrast check.
 
-See `design-system.md`, `accessibility.md`, `ai-default-patterns.md`, and "Choosing between similar components" in `work-screens-actions.md`.
+See `visual.md`, `design-system.md`, `accessibility.md`, `ai-default-patterns.md`, and "Choosing between similar components" in `work-screens-actions.md`.
 
 ## 5. State, error and alert design (15)
 
@@ -98,7 +100,7 @@ Check:
 - Major design choices have a recorded reason in `decisions.md`, and differences from the plan are listed with reasons.
 - SUB-08: for the core screen and core flow, at least two structurally different alternatives were recorded before choosing, and the choice follows from the brief's usage context.
 - SUB-09: every cited principle or cognitive check names what on the screen is different because of it; research numbers are used only within their stated conditions.
-- SUB-01: each screen spec lists its design claims in a form that can be checked in the build ("the reviewer can approve from the list without opening the record"), and claims about earlier artifacts are true; report claims verified / claims made.
+- SUB-01: each screen spec lists its design claims in a form that can be checked in the build ("a clerk can approve an invoice from the list without opening the record"), and claims about earlier artifacts are true; report claims verified / claims made.
 - SUB-02, SUB-03, SUB-05: specs are specific to this product, without filler, and precise enough to build without questions.
 
 Deductions:

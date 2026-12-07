@@ -2,11 +2,9 @@
 
 The Verify stage checks whether the product reduced the problem defined in the Plan stage, and explains how it got there with evidence.
 
-Artifacts checked: `docs/ux/06-test-plan.md` with results, review files, the running app.
+Artifacts checked: `docs/ux/06-test-plan.md` with results, including its section "How it was built and what remains"; the review files; the running app.
 
-Review this stage like a QA lead who can block the release: test as a first-time user who makes mistakes, not only the happy path, and do not conclude "no problems" without test evidence.
-
-Before scoring: check the integrity blockers in SKILL.md. A blocker fails the gate whatever the total. At this stage the common ones are IB-1 (verification reported but not performed) and IB-4 (an estimate reported as a measurement). `COG-nn` checks are in the `cog-*.md` file whose range contains the number.
+Results, evidence, scores and integrity blockers are defined in SKILL.md under "Acceptance". At this stage the common blockers are IB-1 (verification reported but not performed) and IB-4 (an estimate reported as a measurement).
 
 ## 1. Effect on the problem (25)
 
@@ -15,7 +13,7 @@ Check:
 - Results are compared with the current method: task time, steps, errors, success rate.
 - Each target is marked met or not met; for misses, the reason is given.
 - Every result is labeled "measured with users", "measured in app" or "expert estimate".
-- If only estimates are available (no users, no baseline measurement), this item scores at most three quarters, and the report states that the effect has not been validated with users. This cap is a tentative default.
+- If only estimates are available (no users, no baseline measurement), this item scores at most three quarters, and the report states that the effect has not been validated with users. The cap is this skill's default; the developer may change it with an entry in `decisions.md`.
 
 Deductions:
 - "Improved" with no measurement.
@@ -37,9 +35,10 @@ Deductions:
 Check:
 - The first-time user's view: where do they get stuck? (cognitive walkthrough, or tests with new users)
 - The experienced user's view: time and steps for repeating the frequent task (measured, or KLM estimate labeled as an estimate).
-- The method is stated: user testing, heuristic evaluation (Nielsen's 10 heuristics), cognitive walkthrough.
-- The applicable cognitive checks were verified on the built product, using the cognitive measures in `hci-principles.md`: items carried in memory (COG-06), freeze-probe questions on monitoring screens (COG-07), leave-and-return (COG-08), share of actionable alerts (COG-11), response time at real scale (COG-12), and for AI features the share of wrong results accepted in a test set (COG-13, COG-15).
+- The method is stated and was run as `evaluation.md` describes: tests with users, heuristic evaluation, cognitive walkthrough.
+- The applicable cognitive checks were verified on the built product, using the measures in `evaluation.md`: items carried in memory (COG-06), freeze-probe questions on monitoring screens (COG-07), leave-and-return (COG-08), share of actionable alerts (COG-11), response time at real scale (COG-12), and for AI features the share of wrong results accepted in a test set (COG-13, COG-15).
 - Problems found are listed with severity.
+- The implementation checks that passed in the Build stage still pass on the final code (IMP-01, IMP-09).
 - Accessibility checks from `accessibility.md` were run and results recorded: an automated checker, then a keyboard-only pass and a screen-reader pass through the core flow (automated tools find only part of the problems).
 
 Deductions:
@@ -48,6 +47,8 @@ Deductions:
 - AI features tested only with correct outputs.
 
 ## 4. Explaining how it was made (15)
+
+Scored on the section "How it was built and what remains" of `06-test-plan.md`.
 
 Check:
 - Reasons for feature and design choices, from the user's point of view, including the alternatives that were rejected.
@@ -76,8 +77,8 @@ Check:
 - SUB-01 across the whole project: every claim still standing in the brief, specs, decisions and earlier reviews is true of the final product; report claims verified / claims made.
 - Every reported test has reproducible evidence: command or URL, data set, what was observed, artifact path.
 - SUB-04: real, sample and estimated results are labeled.
-- SUB-05: the final report lets the user decide what to do next without asking for clarification.
-- If all earlier gates were passed by self-review, this is stated, and an independent review by another agent or the user is recommended.
+- SUB-05: the test plan's results and this review let the developer decide what to do next without asking for clarification.
+- If all earlier gates were passed by self-review, this is stated, and an independent review by another agent or the developer is recommended.
 
 Deductions:
 - Results with no way to reproduce them.
